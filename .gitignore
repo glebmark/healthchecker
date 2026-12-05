@@ -20,7 +20,7 @@ coverage.xml
 profile.cov
 
 # Dependency directories (remove the comment below to include it)
-# vendor/
+vendor/
 
 # Go workspace file
 go.work
@@ -32,3 +32,6 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Real config (installation names, URLs) - only config.example.yaml goes into git
+config.yaml
