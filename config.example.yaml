@@ -1,0 +1,35 @@
+defaults:
+  interval: 30s
+  timeout: 5s
+  fail_threshold: 3      # consecutive failures before DOWN
+  recover_threshold: 2   # consecutive successes before UP
+  expect_status: 200
+summary:
+  at: "09:00"
+  timezone: "Europe/Lisbon"
+customers:
+  - name: example-customer-a
+    installations:
+      - name: dev
+        apps:
+          - name: api
+            url: https://api.dev.eu.example.com/health
+          - name: auth
+            url: https://auth.dev.eu.example.com/health
+            timeout: 10s           # per-app override
+      - name: staging
+        apps:
+          - name: api
+            url: https://api.staging.eu.example.com/health
+          - name: auth
+            url: https://auth.staging.eu.example.com/health
+            timeout: 10s           # per-app override
+  - name: example-customer-b
+    installations:
+      - name: dev
+        apps:
+          - name: api
+            url: https://api.dev.us.example.com/health
+          - name: auth
+            url: https://auth.dev.us.example.com/health
+            timeout: 10s           # per-app override
