@@ -4,7 +4,7 @@ defaults:
   fail_threshold: 3      # consecutive failures before DOWN
   recover_threshold: 2   # consecutive successes before UP
   expect_status: 200
-summary:
+report:
   at: "09:00"
   timezone: "Europe/Lisbon"
 customers:
@@ -21,6 +21,7 @@ customers:
         apps:
           - name: api
             url: https://api.staging.eu.example.com/health
+            interval: 5s
           - name: auth
             url: https://auth.staging.eu.example.com/health
             timeout: 10s           # per-app override
